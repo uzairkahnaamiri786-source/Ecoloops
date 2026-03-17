@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>EcoLoop</title>
+  <style>
+    body {
+      font-family: Arial;
+      margin: 0;
+      background: #f4f7f3;
+    }
+    header {
+      background: #2e7d32;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    .container {
+      padding: 20px;
+      text-align: center;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      margin: 20px auto;
+      width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      background: #2e7d32;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    input {
+      width: 90%;
+      padding: 8px;
+      margin: 5px 0;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>EcoLoop</h1>
+  <p>Smart Organic Waste Management</p>
+</header>
+
+<!-- LANDING -->
+<div id="home" class="container">
+  <h2>Welcome</h2>
+  <p>Convert waste into compost, biogas & value</p>
+  <button onclick="show('login')">Get Started</button>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="container hidden">
+  <div class="card">
+    <h3>Login</h3>
+    <input placeholder="Phone Number"><br>
+    <input placeholder="Password" type="password"><br>
+    <button onclick="show('dashboard')">Login</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="container hidden">
+  <h2>Dashboard</h2>
+  <div class="card">
+    <p><b>Today's Waste:</b> 50 kg</p>
+    <p><b>Monthly Total:</b> 850 kg</p>
+    <button onclick="show('pickup')">Request Pickup</button>
+  </div>
+</div>
+
+<!-- PICKUP -->
+<div id="pickup" class="container hidden">
+  <div class="card">
+    <h3>Request Pickup</h3>
+    <input placeholder="Enter Waste (kg)"><br>
+    <input placeholder="Pickup Time"><br>
+    <button onclick="alert('Pickup Requested!')">Submit</button>
+  </div>
+</div>
+
+<script>
+  function show(id) {
+    document.getElementById('home').classList.add('hidden');
+    document.getElementById('login').classList.add('hidden');
+    document.getElementById('dashboard').classList.add('hidden');
+    document.getElementById('pickup').classList.add('hidden');
+
+    document.getElementById(id).classList.remove('hidden');
+  }
+</script>
+
+</body>
+</html>
